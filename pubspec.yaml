@@ -1,0 +1,82 @@
+name: smartmeet
+description: "SmartMeet - live video collaboration platform mobile client."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  # Pinned to the final 2.x line rather than the 3.x major: Riverpod 3.0 moved
+  # StateNotifier/StateNotifierProvider (used throughout this app's providers)
+  # into a separate `package:flutter_riverpod/legacy.dart` import and changed
+  # provider-rebuild/equality semantics, which is a real migration effort of
+  # its own — see the improvement note in app.dart.
+  flutter_riverpod: ^2.6.1
+  riverpod: ^2.6.1
+
+  # Navigation
+  go_router: ^17.3.0
+  # Captures smartmeet://room/<roomId> invite links (both cold-start and
+  # already-running) from the OS. The native Android intent-filter
+  # (AndroidManifest.xml) and iOS URL scheme entry only get the OS to
+  # launch/resume the app with the link — this is what actually reads it.
+  app_links: ^6.3.2
+
+  # Realtime / networking
+  flutter_webrtc: ^1.5.2
+  socket_io_client: ^3.1.6
+  http: ^1.6.0
+  connectivity_plus: ^7.2.0
+
+  # Persistence / config
+  shared_preferences: ^2.5.5
+  flutter_dotenv: ^6.0.1
+
+  # Media
+  video_player: ^2.11.1
+
+  # Device / platform
+  permission_handler: ^12.0.3
+  device_info_plus: ^13.2.0
+  flutter_background: ^1.3.1
+
+  # Utilities
+  intl: ^0.19.0
+  cupertino_icons: ^1.0.8
+
+  # UI polish: Inter typeface, matching the web client's type system.
+  # Fetches + caches the font file on first use by default (standard
+  # google_fonts behavior) — see IMPROVEMENTS.md re: bundling it as a local
+  # asset instead to remove that first-launch network dependency.
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  # Blurple background matching the app's brand color, with the source
+  # image's video-camera glyph inset to stay within Android's adaptive-icon
+  # safe zone once the OS applies its own mask shape.
+  adaptive_icon_background: "#5865F2"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
+  min_sdk_android: 21
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/icon/
