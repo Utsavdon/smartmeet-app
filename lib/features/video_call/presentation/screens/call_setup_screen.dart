@@ -35,14 +35,16 @@ class CallSetupScreen extends ConsumerWidget {
       context.go('/call/$roomId');
     } else {
       notifier.setJoining(false);
-      context.showSnackBar(callState.errorMessage ?? 'Failed to join call', isError: true);
+      context.showSnackBar(callState.errorMessage ?? 'Failed to join call',
+          isError: true);
     }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen<CallSetupState>(callSetupProvider, (previous, next) {
-      if (next.previewError != null && next.previewError != previous?.previewError) {
+      if (next.previewError != null &&
+          next.previewError != previous?.previewError) {
         context.showSnackBar(next.previewError!, isError: true);
         ref.read(callSetupProvider.notifier).consumePreviewError();
       }
@@ -73,10 +75,12 @@ class CallSetupScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildPreviewArea(BuildContext context, CallSetupState state, CallSetupNotifier notifier) {
+  Widget _buildPreviewArea(
+      BuildContext context, CallSetupState state, CallSetupNotifier notifier) {
     switch (state.permissionState) {
       case PermissionUiState.checking:
-        return const Center(child: CircularProgressIndicator(color: Colors.white));
+        return const Center(
+            child: CircularProgressIndicator(color: Colors.white));
       case PermissionUiState.denied:
         return _PermissionMessage(
           icon: Icons.videocam_off_outlined,
@@ -87,13 +91,15 @@ class CallSetupScreen extends ConsumerWidget {
       case PermissionUiState.permanentlyDenied:
         return _PermissionMessage(
           icon: Icons.settings_outlined,
-          message: 'Camera/microphone access was denied. Please enable it in system settings.',
+          message:
+              'Camera/microphone access was denied. Please enable it in system settings.',
           actionLabel: 'Open settings',
           onAction: openAppSettings,
         );
       case PermissionUiState.granted:
         if (!state.previewReady || notifier.previewRenderer == null) {
-          return const Center(child: CircularProgressIndicator(color: Colors.white));
+          return const Center(
+              child: CircularProgressIndicator(color: Colors.white));
         }
         return ClipRRect(
           borderRadius: BorderRadius.circular(20),
@@ -120,9 +126,12 @@ class CallSetupScreen extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.videocam_off_rounded, color: Colors.white38, size: 40),
+                      Icon(Icons.videocam_off_rounded,
+                          color: Colors.white38, size: 40),
                       SizedBox(height: 8),
-                      Text('Camera is off', style: TextStyle(color: Colors.white38, fontSize: 13)),
+                      Text('Camera is off',
+                          style:
+                              TextStyle(color: Colors.white38, fontSize: 13)),
                     ],
                   ),
                 ),
@@ -136,19 +145,24 @@ class CallSetupScreen extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.45),
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.08)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _FloatingRoundButton(
-                          icon: state.previewMuted ? Icons.mic_off_rounded : Icons.mic_rounded,
+                          icon: state.previewMuted
+                              ? Icons.mic_off_rounded
+                              : Icons.mic_rounded,
                           active: state.previewMuted,
                           onTap: notifier.toggleMic,
                         ),
                         const SizedBox(width: 10),
                         _FloatingRoundButton(
-                          icon: state.previewCameraOn ? Icons.videocam_rounded : Icons.videocam_off_rounded,
+                          icon: state.previewCameraOn
+                              ? Icons.videocam_rounded
+                              : Icons.videocam_off_rounded,
                           active: !state.previewCameraOn,
                           onTap: notifier.toggleCamera,
                         ),
@@ -163,18 +177,23 @@ class CallSetupScreen extends ConsumerWidget {
     }
   }
 
-  Widget _buildJoinButton(BuildContext context, WidgetRef ref, CallSetupState state) {
+  Widget _buildJoinButton(
+      BuildContext context, WidgetRef ref, CallSetupState state) {
     final canJoin = state.permissionState == PermissionUiState.granted;
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(
-        onPressed: canJoin && !state.isJoining ? () => _joinCall(context, ref) : null,
-        icon: state.isJoining ? const SizedBox.shrink() : const Icon(Icons.arrow_forward_rounded, size: 18),
+        onPressed:
+            canJoin && !state.isJoining ? () => _joinCall(context, ref) : null,
+        icon: state.isJoining
+            ? const SizedBox.shrink()
+            : const Icon(Icons.arrow_forward_rounded, size: 18),
         label: state.isJoining
             ? const SizedBox(
                 height: 22,
                 width: 22,
-                child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
+                child: CircularProgressIndicator(
+                    strokeWidth: 2.4, color: Colors.white),
               )
             : const Text('Join now'),
       ),
@@ -183,7 +202,8 @@ class CallSetupScreen extends ConsumerWidget {
 }
 
 class _FloatingRoundButton extends StatelessWidget {
-  const _FloatingRoundButton({required this.icon, required this.active, required this.onTap});
+  const _FloatingRoundButton(
+      {required this.icon, required this.active, required this.onTap});
 
   final IconData icon;
   final bool active;
@@ -201,7 +221,8 @@ class _FloatingRoundButton extends StatelessWidget {
           shape: BoxShape.circle,
           color: active ? Colors.white : Colors.white.withValues(alpha: 0.14),
         ),
-        child: Icon(icon, size: 19, color: active ? const Color(0xFF111319) : Colors.white),
+        child: Icon(icon,
+            size: 19, color: active ? const Color(0xFF111319) : Colors.white),
       ),
     );
   }
@@ -230,7 +251,9 @@ class _PermissionMessage extends StatelessWidget {
           children: [
             Icon(icon, size: 56, color: Colors.white54),
             const SizedBox(height: 16),
-            Text(message, style: const TextStyle(color: Colors.white70), textAlign: TextAlign.center),
+            Text(message,
+                style: const TextStyle(color: Colors.white70),
+                textAlign: TextAlign.center),
             const SizedBox(height: 20),
             OutlinedButton(onPressed: onAction, child: Text(actionLabel)),
           ],

@@ -17,7 +17,8 @@ import '../widgets/video_grid_widget.dart';
 /// the old `initState` + `addPostFrameCallback` gave it — since
 /// `FutureProvider.autoDispose.family` only re-invokes when first watched
 /// (or after being invalidated/torn down and re-watched).
-final _callScreenJoinFallbackProvider = FutureProvider.autoDispose.family<void, String>((ref, roomId) async {
+final _callScreenJoinFallbackProvider =
+    FutureProvider.autoDispose.family<void, String>((ref, roomId) async {
   final callState = ref.read(callProvider);
   if (callState.phase != CallConnectionPhase.active) {
     await ref.read(callProvider.notifier).joinCall(roomId);
@@ -42,7 +43,8 @@ class _CallScreenState extends ConsumerState<CallScreen> {
   }
 
   void _openChat() {
-    setState(() => _lastReadChatCount = ref.read(callProvider).chatMessages.length);
+    setState(
+        () => _lastReadChatCount = ref.read(callProvider).chatMessages.length);
     ChatPanelSheet.show(context);
   }
 
@@ -57,12 +59,13 @@ class _CallScreenState extends ConsumerState<CallScreen> {
     // _connectionStatusProvider is a StreamProvider, so watching it yields an
     // AsyncValue<ConnectionStatus> — unwrap it, defaulting to `connected` so
     // the banner doesn't flash on the stream's initial "loading" tick.
-    final connectionStatus =
-        ref.watch(_connectionStatusProvider).valueOrNull ?? ConnectionStatus.connected;
+    final connectionStatus = ref.watch(_connectionStatusProvider).valueOrNull ??
+        ConnectionStatus.connected;
 
     final participants = callState.participants.values.toList()
       ..sort((a, b) => a.isLocal ? 1 : (b.isLocal ? -1 : 0));
-    final unreadChatCount = (callState.chatMessages.length - _lastReadChatCount).clamp(0, 99);
+    final unreadChatCount =
+        (callState.chatMessages.length - _lastReadChatCount).clamp(0, 99);
 
     return PopScope(
       canPop: false,
@@ -92,7 +95,8 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                   ),
                 Expanded(
                   child: callState.phase == CallConnectionPhase.joining
-                      ? const Center(child: CircularProgressIndicator(color: Colors.white))
+                      ? const Center(
+                          child: CircularProgressIndicator(color: Colors.white))
                       : VideoGridWidget(participants: participants),
                 ),
                 Padding(
@@ -101,16 +105,24 @@ class _CallScreenState extends ConsumerState<CallScreen> {
                     isMuted: callState.isMuted,
                     isCameraOn: callState.isCameraOn,
                     isScreenSharing: callState.isScreenSharing,
-                    isHandRaised: callState.localParticipant?.isHandRaised ?? false,
-                    onToggleMute: () => ref.read(callProvider.notifier).toggleMute(),
-                    onToggleCamera: () => ref.read(callProvider.notifier).toggleCamera(),
-                    onToggleScreenShare: () => ref.read(callProvider.notifier).toggleScreenShare(),
-                    onToggleRaiseHand: () => ref.read(callProvider.notifier).toggleRaiseHand(),
-                    onSendReaction: (emoji) => ref.read(callProvider.notifier).sendReaction(emoji),
-                    onSwitchCamera: () => ref.read(webrtcServiceProvider).switchCamera(),
+                    isHandRaised:
+                        callState.localParticipant?.isHandRaised ?? false,
+                    onToggleMute: () =>
+                        ref.read(callProvider.notifier).toggleMute(),
+                    onToggleCamera: () =>
+                        ref.read(callProvider.notifier).toggleCamera(),
+                    onToggleScreenShare: () =>
+                        ref.read(callProvider.notifier).toggleScreenShare(),
+                    onToggleRaiseHand: () =>
+                        ref.read(callProvider.notifier).toggleRaiseHand(),
+                    onSendReaction: (emoji) =>
+                        ref.read(callProvider.notifier).sendReaction(emoji),
+                    onSwitchCamera: () =>
+                        ref.read(webrtcServiceProvider).switchCamera(),
                     onLeave: () => _leave(context, ref),
                     onOpenChat: _openChat,
-                    onOpenParticipants: () => ParticipantListSheet.show(context),
+                    onOpenParticipants: () =>
+                        ParticipantListSheet.show(context),
                     unreadChatCount: unreadChatCount,
                   ),
                 ),
@@ -147,9 +159,14 @@ class _ParticipantCountChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.people_outline_rounded, size: 13, color: Colors.white70),
+          const Icon(Icons.people_outline_rounded,
+              size: 13, color: Colors.white70),
           const SizedBox(width: 6),
-          Text('$count', style: const TextStyle(color: Colors.white70, fontSize: 12.5, fontWeight: FontWeight.w600)),
+          Text('$count',
+              style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600)),
         ],
       ),
     );
@@ -165,7 +182,9 @@ class _ReconnectingBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: status == ConnectionStatus.disconnected ? Colors.red.shade800 : Colors.orange.shade800,
+      color: status == ConnectionStatus.disconnected
+          ? Colors.red.shade800
+          : Colors.orange.shade800,
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -173,11 +192,14 @@ class _ReconnectingBanner extends StatelessWidget {
           const SizedBox(
             width: 14,
             height: 14,
-            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+            child:
+                CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
           ),
           const SizedBox(width: 8),
           Text(
-            status == ConnectionStatus.disconnected ? 'Connection lost — waiting for network' : 'Reconnecting…',
+            status == ConnectionStatus.disconnected
+                ? 'Connection lost — waiting for network'
+                : 'Reconnecting…',
             style: const TextStyle(color: Colors.white, fontSize: 13),
           ),
         ],
